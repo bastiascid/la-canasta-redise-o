@@ -26,7 +26,9 @@ const DEFAULT_OFFERS = [
         description: 'Venta al por mayor. Calidad premium, ideal para rebanar o fundir.',
         normalPrice: 28990,
         promoPrice: 22490,
-        image: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Lácteos',
+        stock: 12
     },
     {
         id: '2',
@@ -34,7 +36,9 @@ const DEFAULT_OFFERS = [
         description: 'Formato mayorista cerrado. Precio por botella sale a $1.290.',
         normalPrice: 21990,
         promoPrice: 15480,
-        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Aceites',
+        stock: 8
     },
     {
         id: '3',
@@ -42,7 +46,9 @@ const DEFAULT_OFFERS = [
         description: 'Harina sin polvos de hornear. Ideal para panaderías y amasanderías.',
         normalPrice: 19990,
         promoPrice: 14500,
-        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Abarrotes',
+        stock: 4
     },
     {
         id: '4',
@@ -50,7 +56,9 @@ const DEFAULT_OFFERS = [
         description: 'Saco cerrado. Azúcar de primera calidad, indispensable en tu almacén.',
         normalPrice: 27990,
         promoPrice: 20990,
-        image: 'https://images.unsplash.com/photo-1581798459219-318e76ae1db8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1581798459219-318e76ae1db8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Abarrotes',
+        stock: 6
     }
 ];
 
