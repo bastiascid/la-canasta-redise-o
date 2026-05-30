@@ -536,7 +536,6 @@ footer {
     box-shadow: var(--shadow-lg);
     cursor: pointer;
     transition: transform 0.3s ease;
-    animation: bounce 2s infinite;
 }
 
 .whatsapp-float-btn:hover {
