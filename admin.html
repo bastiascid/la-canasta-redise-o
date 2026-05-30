@@ -16,7 +16,7 @@
     
     <!-- Auth Container -->
     <div id="adminAuth" class="admin-auth-container">
-        <div class="auth-card animate-on-scroll is-visible">
+        <div class="auth-card glass animate-fade-up is-visible">
             <div class="logo text-center">
                 <span class="logo-text">La Canasta</span>
                 <p style="margin-top: 5px; font-weight: 600; color: var(--color-primary);">Panel de Administración</p>
@@ -84,6 +84,22 @@
                             </div>
                         </div>
                         
+                        <div class="form-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                            <div>
+                                <label for="offerCategory">Categoría</label>
+                                <select id="offerCategory">
+                                    <option value="Lácteos">Lácteos</option>
+                                    <option value="Abarrotes">Abarrotes</option>
+                                    <option value="Aceites">Aceites</option>
+                                    <option value="Otros">Otros</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label for="offerStock">Stock Disponible (Urgencia)</label>
+                                <input type="number" id="offerStock" value="5" min="1" max="15">
+                            </div>
+                        </div>
+                        
                         <div class="form-group">
                             <label for="offerImage">URL de la Imagen (Opcional)</label>
                             <input type="url" id="offerImage" placeholder="Ej: https://ejemplo.com/aceite.jpg">
@@ -98,6 +114,23 @@
                                 Cancelar
                             </button>
                         </div>
+                    </form>
+                </div>
+
+                <div class="admin-card animate-fade-up is-visible" style="margin-top: 2rem;">
+                    <h2 style="color: var(--color-primary); font-size: 1.5rem; margin-bottom: 1rem;">Configuración General</h2>
+                    <form id="settingsForm" class="contact-form">
+                        <div class="form-group">
+                            <label for="settingsWhatsApp">Número de WhatsApp Comercial</label>
+                            <input type="text" id="settingsWhatsApp" placeholder="Ej: +56 9 1234 5678" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="settingsNewPass">Nueva Clave de Administrador</label>
+                            <input type="password" id="settingsNewPass" placeholder="Dejar vacío para no cambiar">
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; background-color: var(--color-secondary);">
+                            Guardar Configuración
+                        </button>
                     </form>
                 </div>
                 
