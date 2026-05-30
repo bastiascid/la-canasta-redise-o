@@ -8,7 +8,10 @@ try {
     if (storedSettings) {
         const settings = JSON.parse(storedSettings);
         if (settings && settings.whatsapp) {
-            whatsappNumber = settings.whatsapp.replace(/\D/g, ''); // Limpiar no dígitos
+            const cleaned = settings.whatsapp.replace(/\D/g, '');
+            if (cleaned.length > 0) {
+                whatsappNumber = cleaned;
+            }
         }
     }
 } catch (e) {
@@ -131,37 +134,96 @@ document.addEventListener('DOMContentLoaded', () => {
         
         offersGrid.innerHTML = '';
         offers.forEach(offer => {
-            const discount = Math.round(((offer.normalPrice - offer.promoPrice) / offer.normalPrice) * 100);
-            const stock = offer.stock ? parseInt(offer.stock, 10) : 5; // Por defecto 5 si no se especifica
+            const normalPrice = Number(offer.normalPrice) || 0;
+            const promoPrice = Number(offer.promoPrice) || 0;
+            let discount = 0;
+            if (normalPrice > 0) {
+                discount = Math.round(((normalPrice - promoPrice) / normalPrice) * 100);
+            }
+            
+            const stock = (offer.stock !== undefined && offer.stock !== null && offer.stock !== '') ? parseInt(offer.stock, 10) : 5;
             const stockPercentage = Math.min(100, Math.max(0, (stock / 15) * 100)); // Limitar a max 15 como total
             
             const card = document.createElement('div');
             card.className = 'offer-card animate-fade-up';
-            card.innerHTML = `
-                <div class="offer-badge">${discount}% DCTO.</div>
-                <div class="offer-img-wrapper">
-                    <img src="${offer.image}" alt="${offer.name}" onerror="this.src='https://placehold.co/400x300/f8fafc/059669?text=Oferta'" loading="lazy">
-                </div>
-                <div class="offer-details">
-                    <span class="offer-category-badge">${offer.category || 'Abarrotes'}</span>
-                    <h3 class="offer-name">${offer.name}</h3>
-                    <p class="offer-desc">${offer.description}</p>
-                    <div class="offer-stock-urgency">
-                        <div class="offer-stock-text">¡Solo quedan ${stock} unidades!</div>
-                        <div class="offer-stock-bar">
-                            <div class="offer-stock-progress" style="width: ${stockPercentage}%;"></div>
-                        </div>
-                    </div>
-                    <div class="offer-pricing">
-                        <span class="offer-price-normal">${formatCurrency(offer.normalPrice)}</span>
-                        <span class="offer-price-promo">${formatCurrency(offer.promoPrice)}</span>
-                    </div>
-                    <button class="btn-order-offer" onclick="orderOffer('${offer.name.replace(/'/g, "\\'")}', ${offer.promoPrice})">
-                        Pedir Oferta por WhatsApp
-                    </button>
-                </div>
-            `;
+            
+            if (discount > 0) {
+                const badge = document.createElement('div');
+                badge.className = 'offer-badge';
+                badge.textContent = `${discount}% DCTO.`;
+                card.appendChild(badge);
+            }
+            
+            const imgWrapper = document.createElement('div');
+            imgWrapper.className = 'offer-img-wrapper';
+            const img = document.createElement('img');
+            img.src = offer.image || 'https://placehold.co/400x300/f8fafc/059669?text=Oferta';
+            img.alt = offer.name || 'Oferta';
+            img.onerror = function() {
+                this.src = 'https://placehold.co/400x300/f8fafc/059669?text=Oferta';
+            };
+            img.loading = 'lazy';
+            imgWrapper.appendChild(img);
+            card.appendChild(imgWrapper);
+            
+            const details = document.createElement('div');
+            details.className = 'offer-details';
+            
+            const catBadge = document.createElement('span');
+            catBadge.className = 'offer-category-badge';
+            catBadge.textContent = offer.category || 'Abarrotes';
+            details.appendChild(catBadge);
+            
+            const nameEl = document.createElement('h3');
+            nameEl.className = 'offer-name';
+            nameEl.textContent = offer.name || '';
+            details.appendChild(nameEl);
+            
+            const descEl = document.createElement('p');
+            descEl.className = 'offer-desc';
+            descEl.textContent = offer.description || '';
+            details.appendChild(descEl);
+            
+            const stockUrgency = document.createElement('div');
+            stockUrgency.className = 'offer-stock-urgency';
+            const stockText = document.createElement('div');
+            stockText.className = 'offer-stock-text';
+            stockText.textContent = `¡Solo quedan ${stock} unidades!`;
+            stockUrgency.appendChild(stockText);
+            
+            const stockBar = document.createElement('div');
+            stockBar.className = 'offer-stock-bar';
+            const stockProgress = document.createElement('div');
+            stockProgress.className = 'offer-stock-progress';
+            stockProgress.style.width = `${stockPercentage}%`;
+            stockBar.appendChild(stockProgress);
+            stockUrgency.appendChild(stockBar);
+            details.appendChild(stockUrgency);
+            
+            const pricing = document.createElement('div');
+            pricing.className = 'offer-pricing';
+            const priceNormal = document.createElement('span');
+            priceNormal.className = 'offer-price-normal';
+            priceNormal.textContent = formatCurrency(normalPrice);
+            pricing.appendChild(priceNormal);
+            
+            const pricePromo = document.createElement('span');
+            pricePromo.className = 'offer-price-promo';
+            pricePromo.textContent = formatCurrency(promoPrice);
+            pricing.appendChild(pricePromo);
+            details.appendChild(pricing);
+            
+            const btn = document.createElement('button');
+            btn.className = 'btn-order-offer';
+            btn.textContent = 'Pedir Oferta por WhatsApp';
+            btn.addEventListener('click', () => {
+                orderOffer(offer.name, promoPrice);
+            });
+            details.appendChild(btn);
+            
+            card.appendChild(details);
             offersGrid.appendChild(card);
+            
             if (typeof animationObserver !== 'undefined') {
                 animationObserver.observe(card);
             }
