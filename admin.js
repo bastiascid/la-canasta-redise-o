@@ -2,8 +2,19 @@
  * La Canasta - Admin Panel JS
  */
 
-const PASSCODE = 'admin123';
 const DEFAULT_IMG = 'https://placehold.co/400x300/fdf6e3/1a5d2e?text=Oferta';
+
+const DEFAULT_SETTINGS = { whatsapp: '+56 9 1234 5678', passcode: 'admin123' };
+
+function getSettings() {
+    const stored = localStorage.getItem('laCanastaSettings');
+    return stored ? JSON.parse(stored) : DEFAULT_SETTINGS;
+}
+
+function saveSettings(settings) {
+    localStorage.setItem('laCanastaSettings', JSON.stringify(settings));
+}
+
 
 // Default mock offers for testing
 const DEFAULT_OFFERS = [
@@ -13,7 +24,9 @@ const DEFAULT_OFFERS = [
         description: 'Venta al por mayor. Calidad premium, ideal para rebanar o fundir.',
         normalPrice: 28990,
         promoPrice: 22490,
-        image: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1486299267070-83823f5448dd?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Lácteos',
+        stock: 12
     },
     {
         id: '2',
@@ -21,7 +34,9 @@ const DEFAULT_OFFERS = [
         description: 'Formato mayorista cerrado. Precio por botella sale a $1.290.',
         normalPrice: 21990,
         promoPrice: 15480,
-        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Aceites',
+        stock: 8
     },
     {
         id: '3',
@@ -29,7 +44,9 @@ const DEFAULT_OFFERS = [
         description: 'Harina sin polvos de hornear. Ideal para panaderías y amasanderías.',
         normalPrice: 19990,
         promoPrice: 14500,
-        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Abarrotes',
+        stock: 4
     },
     {
         id: '4',
@@ -37,7 +54,9 @@ const DEFAULT_OFFERS = [
         description: 'Saco cerrado. Azúcar de primera calidad, indispensable en tu almacén.',
         normalPrice: 27990,
         promoPrice: 20990,
-        image: 'https://images.unsplash.com/photo-1581798459219-318e76ae1db8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3'
+        image: 'https://images.unsplash.com/photo-1581798459219-318e76ae1db8?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.0.3',
+        category: 'Abarrotes',
+        stock: 6
     }
 ];
 
@@ -56,6 +75,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const offerId = document.getElementById('offerId');
     const offerName = document.getElementById('offerName');
     const offerDesc = document.getElementById('offerDesc');
+    const offerCategory = document.getElementById('offerCategory');
+    const offerStock = document.getElementById('offerStock');
     const offerNormalPrice = document.getElementById('offerNormalPrice');
     const offerPromoPrice = document.getElementById('offerPromoPrice');
     const offerImage = document.getElementById('offerImage');
@@ -66,6 +87,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const loadDefaultsBtn = document.getElementById('loadDefaultsBtn');
     const clearAllBtn = document.getElementById('clearAllBtn');
 
+    // Settings Nodes
+    const settingsForm = document.getElementById('settingsForm');
+    const settingsWhatsApp = document.getElementById('settingsWhatsApp');
+    const settingsNewPass = document.getElementById('settingsNewPass');
+
     // --- Authentication ---
     function checkLogin() {
         const loggedIn = sessionStorage.getItem('laCanastaAdminLoggedIn') === 'true';
@@ -73,6 +99,7 @@ document.addEventListener('DOMContentLoaded', () => {
             adminAuth.style.display = 'none';
             adminPanel.style.display = 'block';
             loadOffersTable();
+            loadSettingsForm();
         } else {
             adminAuth.style.display = 'flex';
             adminPanel.style.display = 'none';
@@ -82,7 +109,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginForm) {
         loginForm.addEventListener('submit', (e) => {
             e.preventDefault();
-            if (passcodeVal.value === PASSCODE) {
+            const settings = getSettings();
+            if (passcodeVal.value === settings.passcode) {
                 sessionStorage.setItem('laCanastaAdminLoggedIn', 'true');
                 loginError.style.display = 'none';
                 passcodeVal.value = '';
@@ -137,10 +165,17 @@ document.addEventListener('DOMContentLoaded', () => {
         offersTableBody.innerHTML = '';
         offers.forEach(offer => {
             const tr = document.createElement('tr');
+            const category = offer.category || 'Abarrotes';
+            const stock = offer.stock !== undefined ? offer.stock : 5;
+            
             tr.innerHTML = `
                 <td>
                     <div style="font-weight: 600; color: var(--color-text-main);">${offer.name}</div>
                     <div style="font-size: 0.8rem; color: var(--color-text-muted); max-width: 250px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">${offer.description}</div>
+                    <div style="font-size: 0.8rem; margin-top: 4px; display: flex; align-items: center; gap: 8px;">
+                        <span style="display:inline-block; font-size:0.65rem; padding: 2px 6px; background:#ecfdf5; color:var(--color-primary); border-radius:10px; text-transform:uppercase; font-weight:600;">${category}</span>
+                        <span style="color:#ef4444; font-weight:600; font-size:0.75rem;">¡Quedan ${stock}!</span>
+                    </div>
                 </td>
                 <td style="color: var(--color-text-muted); font-size: 0.95rem;">${formatCLP(offer.normalPrice)}</td>
                 <td style="color: var(--color-secondary); font-weight: 700; font-size: 0.95rem;">${formatCLP(offer.promoPrice)}</td>
@@ -170,6 +205,8 @@ document.addEventListener('DOMContentLoaded', () => {
             const normal = parseInt(offerNormalPrice.value, 10);
             const promo = parseInt(offerPromoPrice.value, 10);
             const image = offerImage.value.trim() || DEFAULT_IMG;
+            const category = offerCategory ? offerCategory.value : 'Lácteos';
+            const stock = offerStock ? (parseInt(offerStock.value, 10) || 5) : 5;
 
             if (!name || !desc || isNaN(normal) || isNaN(promo)) return;
 
@@ -177,8 +214,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
             if (id) {
                 // Update
-                offers = offers.map(o => o.id === id ? { id, name, description: desc, normalPrice: normal, promoPrice: promo, image } : o);
-                sessionStorage.removeItem('editMode');
+                offers = offers.map(o => o.id === id ? { id, name, description: desc, normalPrice: normal, promoPrice: promo, image, category, stock } : o);
             } else {
                 // Insert
                 const newOffer = {
@@ -187,7 +223,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     description: desc,
                     normalPrice: normal,
                     promoPrice: promo,
-                    image
+                    image,
+                    category,
+                    stock
                 };
                 offers.push(newOffer);
             }
@@ -209,6 +247,8 @@ document.addEventListener('DOMContentLoaded', () => {
         offerNormalPrice.value = offer.normalPrice;
         offerPromoPrice.value = offer.promoPrice;
         offerImage.value = offer.image === DEFAULT_IMG ? '' : offer.image;
+        if (offerCategory) offerCategory.value = offer.category || 'Lácteos';
+        if (offerStock) offerStock.value = offer.stock !== undefined ? offer.stock : 5;
 
         submitBtn.textContent = 'Actualizar Oferta';
         cancelEditBtn.style.display = 'inline-flex';
@@ -229,6 +269,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function resetForm() {
         offerForm.reset();
         offerId.value = '';
+        if (offerCategory) offerCategory.value = 'Lácteos';
+        if (offerStock) offerStock.value = '5';
         submitBtn.textContent = 'Guardar Oferta';
         cancelEditBtn.style.display = 'none';
     }
@@ -263,6 +305,29 @@ document.addEventListener('DOMContentLoaded', () => {
                 saveOffers([]);
                 resetForm();
             }
+        });
+    }
+
+    // --- Settings Form Logic ---
+    function loadSettingsForm() {
+        const settings = getSettings();
+        if (settingsWhatsApp) settingsWhatsApp.value = settings.whatsapp;
+        if (settingsNewPass) settingsNewPass.value = '';
+    }
+
+    if (settingsForm) {
+        settingsForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const settings = getSettings();
+            settings.whatsapp = settingsWhatsApp.value.trim();
+            
+            if (settingsNewPass.value.trim() !== '') {
+                settings.passcode = settingsNewPass.value.trim();
+            }
+            
+            saveSettings(settings);
+            alert('Configuración guardada correctamente.');
+            loadSettingsForm();
         });
     }
 
