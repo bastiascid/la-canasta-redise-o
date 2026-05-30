@@ -1,25 +1,30 @@
 /* Modern CSS Variables based on La Canasta Logo */
 :root {
-    --color-primary: #1a5d2e;     /* Deep Green */
-    --color-primary-light: #2b8b47;
-    --color-secondary: #df7b2b;   /* Vibrant Orange */
-    --color-secondary-light: #f58933;
-    --color-bg-light: #fdf6e3;    /* Light warm background */
+    --color-primary: #059669;       /* Emerald Green */
+    --color-primary-light: #10b981;
+    --color-primary-glow: rgba(5, 150, 105, 0.15);
+    --color-secondary: #ea580c;     /* Vibrant Orange */
+    --color-secondary-light: #f97316;
+    --color-secondary-glow: rgba(234, 88, 12, 0.2);
+    --color-bg-light: #f8fafc;      /* Slate 50 */
     --color-bg-white: #ffffff;
-    --color-text-main: #1f2937;
-    --color-text-muted: #4b5563;
-    --color-border: #e5e7eb;
+    --color-text-main: #0f172a;     /* Slate 900 */
+    --color-text-muted: #475569;    /* Slate 600 */
+    --color-border: #e2e8f0;        /* Slate 200 */
     
     --font-heading: 'Outfit', sans-serif;
     --font-body: 'Inter', sans-serif;
     
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-    --shadow-float: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.08), 0 2px 4px -2px rgba(15, 23, 42, 0.08);
+    --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.1);
+    --shadow-float: 0 20px 35px -5px rgba(5, 150, 105, 0.15);
     
     --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --border-radius: 12px;
+    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --border-radius: 16px;
+    --border-radius-pill: 50px;
 }
 
 /* Base Styles */
@@ -119,26 +124,28 @@ a {
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
-    padding: 0.875rem 1.5rem;
-    border-radius: 50px;
+    padding: 0.85rem 1.75rem;
+    border-radius: var(--border-radius-pill);
     font-weight: 600;
     font-family: var(--font-heading);
     cursor: pointer;
     border: none;
-    transition: var(--transition);
-    font-size: 1rem;
+    transition: var(--transition-fast);
 }
-
+.btn:hover {
+    transform: scale(1.04);
+}
+.btn:active {
+    transform: scale(0.97);
+}
 .btn-primary {
     background-color: var(--color-primary);
     color: white;
-    box-shadow: 0 4px 14px 0 rgba(26, 93, 46, 0.39);
+    box-shadow: 0 4px 14px 0 rgba(5, 150, 105, 0.3);
 }
-
 .btn-primary:hover {
     background-color: var(--color-primary-light);
-    transform: translateY(-2px);
-    color: white;
+    box-shadow: 0 6px 20px 0 rgba(5, 150, 105, 0.4);
 }
 
 .btn-secondary {
@@ -1048,4 +1055,14 @@ footer {
     .nav-links {
         display: none; /* In a real app we'd add a hamburger menu */
     }
+}
+
+.animate-fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.animate-fade-up.is-visible {
+    opacity: 1;
+    transform: translateY(0);
 }
