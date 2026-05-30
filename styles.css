@@ -1,30 +1,35 @@
-/* Modern CSS Variables based on La Canasta Logo */
+/* Modern CSS Variables based on La Canasta Logo - Estilo 2 (Eco-Premium) */
 :root {
-    --color-primary: #059669;       /* Emerald Green */
-    --color-primary-light: #10b981;
-    --color-primary-glow: rgba(5, 150, 105, 0.15);
-    --color-secondary: #ea580c;     /* Vibrant Orange */
-    --color-secondary-light: #f97316;
-    --color-secondary-glow: rgba(234, 88, 12, 0.2);
-    --color-bg-light: #f1f5f9;      /* Slate 100 */
-    --color-bg-white: rgba(255, 255, 255, 0.45); /* Base translúcida */
-    --color-text-main: #0f172a;     /* Slate 900 */
-    --color-text-muted: #4b5563;    /* Slate 600 */
-    --color-border: rgba(255, 255, 255, 0.6);
+    --color-primary: #1b4332;       /* Forest Green */
+    --color-primary-light: #2d6a4f;
+    --color-primary-glow: rgba(27, 67, 50, 0.08);
+    --color-secondary: #c75a2d;     /* Warm Clay/Terracotta */
+    --color-secondary-light: #d66838;
+    --color-secondary-glow: rgba(199, 90, 45, 0.15);
+    --color-bg-light: #faf8f5;      /* Warm Oatmeal/Beige */
+    --color-bg-white: #ffffff;
+    --color-text-main: #1c1917;     /* Stone 900 */
+    --color-text-muted: #57534e;    /* Stone 600 */
+    --color-border: #e7e5e4;        /* Stone 200 */
     
-    --font-heading: 'Outfit', sans-serif;
+    --font-heading: 'Fraunces', serif;
     --font-body: 'Inter', sans-serif;
     
-    --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
-    --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.04), 0 2px 4px -2px rgba(15, 23, 42, 0.04);
-    --shadow-lg: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.06);
-    --shadow-float: 0 20px 35px -5px rgba(5, 150, 105, 0.12);
+    --shadow-sm: 0 1px 2px 0 rgba(27, 67, 50, 0.02);
+    --shadow-md: 0 4px 20px -2px rgba(27, 67, 50, 0.04), 0 2px 6px -1px rgba(27, 67, 50, 0.03);
+    --shadow-lg: 0 12px 30px -5px rgba(27, 67, 50, 0.06), 0 8px 12px -6px rgba(27, 67, 50, 0.04);
+    --shadow-float: 0 20px 40px -10px rgba(27, 67, 50, 0.08);
     
-    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-fast: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-    --border-radius: 20px;
+    --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-fast: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --transition-smooth: all 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+    --border-radius: 24px;
     --border-radius-pill: 50px;
+}
+
+/* Disable previous layout background blobs */
+.bg-blobs {
+    display: none !important;
 }
 
 /* Animated Blobs & Glassmorphism Styles */
@@ -85,16 +90,17 @@
     box-shadow: 0 8px 32px 0 rgba(15, 23, 42, 0.05) !important;
 }
 
-/* Inputs with Glassmorphic details */
+/* Inputs with Warm Editorial details */
 input, textarea, select {
-    background: rgba(255, 255, 255, 0.6) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    border: 1px solid rgba(15, 23, 42, 0.08) !important;
+    background: var(--color-bg-white) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid var(--color-border) !important;
+    border-radius: 8px !important;
     transition: var(--transition-fast) !important;
 }
 input:focus, textarea:focus, select:focus {
-    background: rgba(255, 255, 255, 0.95) !important;
+    background: #ffffff !important;
     border-color: var(--color-primary) !important;
     box-shadow: 0 0 0 4px var(--color-primary-glow) !important;
     outline: none !important;
@@ -169,11 +175,11 @@ a {
 }
 
 .navbar.glass {
-    background: rgba(255, 255, 255, 0.45) !important;
-    backdrop-filter: blur(20px) saturate(190%) !important;
-    -webkit-backdrop-filter: blur(20px) saturate(190%) !important;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.5) !important;
-    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03) !important;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border-bottom: 1px solid var(--color-border) !important;
+    box-shadow: var(--shadow-sm) !important;
 }
 
 .logo {
@@ -451,12 +457,10 @@ a {
 }
 
 .benefit-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: var(--color-bg-white);
+    border: 1px solid var(--color-border);
     padding: 2.5rem 2rem;
-    border-radius: var(--border-radius);
+    border-radius: 30px 4px 30px 4px;
     box-shadow: var(--shadow-md);
     text-align: center;
     transition: var(--transition-smooth);
@@ -658,12 +662,10 @@ footer {
 }
 
 .contact-form-container {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    background: var(--color-bg-white);
     padding: 2.5rem;
     border-radius: var(--border-radius);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
 }
 
@@ -762,10 +764,9 @@ footer {
 }
 
 .info-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    background: #eef7f2;
+    border: 1px solid var(--color-border);
+    border-left: 6px solid var(--color-primary);
     padding: 2.5rem;
     border-radius: var(--border-radius);
     display: flex;
@@ -917,14 +918,12 @@ footer {
     margin-top: 2rem;
 }
 .offer-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
-    border-radius: var(--border-radius);
+    background: var(--color-bg-white);
+    border-radius: 30px 4px 30px 4px;
     box-shadow: var(--shadow-md);
     overflow: hidden;
     position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
     transition: var(--transition-smooth);
     display: flex;
     flex-direction: column;
@@ -1062,7 +1061,7 @@ footer {
 
 /* Admin Panel Styles */
 .admin-body {
-    background-color: transparent;
+    background-color: var(--color-bg-light);
     min-height: 100vh;
 }
 
@@ -1072,15 +1071,13 @@ footer {
     justify-content: center;
     align-items: center;
     padding: 2rem;
-    background-color: transparent;
+    background-color: var(--color-bg-light);
 }
 
 .auth-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    background: var(--color-bg-white);
     border-radius: var(--border-radius);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
     box-shadow: var(--shadow-lg);
     padding: 3rem 2.5rem;
     width: 100%;
@@ -1097,7 +1094,7 @@ footer {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background-color: transparent;
+    background-color: var(--color-bg-light);
 }
 
 .admin-grid {
@@ -1108,11 +1105,9 @@ footer {
 }
 
 .admin-card {
-    background: rgba(255, 255, 255, 0.45);
-    backdrop-filter: blur(20px) saturate(190%);
-    -webkit-backdrop-filter: blur(20px) saturate(190%);
+    background: var(--color-bg-white);
     border-radius: var(--border-radius);
-    border: 1px solid rgba(255, 255, 255, 0.6);
+    border: 1px solid var(--color-border);
     box-shadow: var(--shadow-md);
     padding: 2.5rem;
 }
