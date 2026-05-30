@@ -163,18 +163,31 @@ a {
     padding: 0.5rem 1.25rem;
     border-radius: 50px;
     border: 2px solid var(--color-primary);
-    color: var(--color-primary) !important;
+    color: var(--color-primary);
     font-weight: 600;
 }
 
 .btn-primary-outline:hover {
     background-color: var(--color-primary);
-    color: white !important;
+    color: white;
+}
+
+.nav-links a.btn-primary-outline {
+    color: var(--color-primary);
+}
+
+.nav-links a.btn-primary-outline:hover {
+    color: white;
 }
 
 .btn-large {
     padding: 1.25rem 2.5rem;
     font-size: 1.125rem;
+}
+
+.btn-sm {
+    padding: 0.5rem 1.25rem;
+    font-size: 0.875rem;
 }
 
 .icon {
@@ -280,7 +293,6 @@ a {
 }
 
 .section-header {
-    text-center;
     margin-bottom: 4rem;
     text-align: center;
 }
